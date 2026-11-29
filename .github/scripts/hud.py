@@ -75,10 +75,10 @@ lo = level ** 2
 hi = (level + 1) ** 2
 xp = (total_contribs - lo) / (hi - lo) if hi > lo else 0
 
-# Language percentages
+# Language percentages (All languages)
 total_lang_bytes = sum(langs.values()) or 1
-sorted_langs = sorted(langs.items(), key=lambda x: x[1], reverse=True)[:5]
-top_langs = [(name, (cnt / total_lang_bytes) * 100) for name, cnt in sorted_langs]
+sorted_langs = sorted(langs.items(), key=lambda x: x[1], reverse=True)
+all_langs = [(name, (cnt / total_lang_bytes) * 100) for name, cnt in sorted_langs]
 
 # Color Palette: BioKuri Green Theme
 BG = "#07140B"
@@ -138,21 +138,46 @@ for i, (l, v) in enumerate(rows):
 <text y="22" font-family="{mono}" font-size="17" font-weight="600" fill="{CREME}">{fmt(v)}</text></g>""")
 row_svg_str = "".join(row_svg)
 
-bx = 598
-bw = 242
 lang_colors = [EMERALD, GREEN_NEON, BLUE, GOLD, SAGE]
-
 lang_svg = []
-for i, (n, p) in enumerate(top_langs):
-    y = 110 + i * 40
-    w = max(3.0, (p / 100.0) * bw)
-    color = lang_colors[i % len(lang_colors)]
-    lang_svg.append(f"""<g transform="translate({bx} {y})">
+
+if len(all_langs) <= 5:
+    bx = 598
+    bw = 242
+    title_x = bx
+    for i, (n, p) in enumerate(all_langs):
+        y = 110 + i * 40
+        w = max(3.0, (p / 100.0) * bw)
+        color = lang_colors[i % len(lang_colors)]
+        p_str = f"{p:.1f}%" if p >= 0.1 else f"{p:.2f}%"
+        lang_svg.append(f"""<g transform="translate({bx} {y})">
 <text font-family="{mono}" font-size="11.5" fill="{SAGE}">{esc(n)}</text>
-<text x="{bw}" text-anchor="end" font-family="{mono}" font-size="11.5" fill="{DIM}">{p:.1f}%</text>
+<text x="{bw}" text-anchor="end" font-family="{mono}" font-size="11.5" fill="{DIM}">{p_str}</text>
 <rect y="9" width="{bw}" height="7" rx="2" fill="{LINE_SUBTLE}"/>
 <rect class="bar" style="animation-delay:{i*0.12:.2f}s" y="9" width="{w:.1f}" height="7" rx="2" fill="{color}"/>
 </g>""")
+else:
+    # Multi-column grid layout to display ALL languages cleanly without altering the template model
+    items_per_col = math.ceil(len(all_langs) / 2)
+    col_w = 120
+    start_y = 100
+    spacing_y = min(32, max(24, int(195 / items_per_col)))
+    title_x = 582
+    for i, (n, p) in enumerate(all_langs):
+        col = i // items_per_col
+        row = i % items_per_col
+        x = 582 if col == 0 else 722
+        y = start_y + row * spacing_y
+        w = max(3.0, (p / 100.0) * col_w)
+        color = lang_colors[i % len(lang_colors)]
+        p_str = f"{p:.1f}%" if p >= 0.1 else f"{p:.2f}%"
+        lang_svg.append(f"""<g transform="translate({x} {y})">
+<text font-family="{mono}" font-size="9.5" fill="{SAGE}">{esc(n)}</text>
+<text x="{col_w}" text-anchor="end" font-family="{mono}" font-size="9.5" fill="{DIM}">{p_str}</text>
+<rect y="8" width="{col_w}" height="5" rx="1.5" fill="{LINE_SUBTLE}"/>
+<rect class="bar" style="animation-delay:{i*0.06:.2f}s" y="8" width="{w:.1f}" height="5" rx="1.5" fill="{color}"/>
+</g>""")
+
 lang_svg_str = "".join(lang_svg)
 
 svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="GitHub Status Lucas Aøsf: {fmt(total_contribs)} contributions, current streak {current_streak}, longest streak {longest_streak}">
@@ -203,7 +228,7 @@ svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" 
 
 <path d="M563 40 V{H - 40}" stroke="{LINE}"/>
 
-<text x="{bx}" y="74" font-family="{mono}" font-size="10.5" letter-spacing="2" fill="{DIM}">TOP LANGUAGES</text>
+<text x="{title_x}" y="74" font-family="{mono}" font-size="10.5" letter-spacing="2" fill="{DIM}">TOP LANGUAGES</text>
 {lang_svg_str}
 </svg>"""
 
