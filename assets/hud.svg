@@ -70,63 +70,58 @@
 <text x="582" y="74" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="2" fill="#6E846A">TOP LANGUAGES</text>
 <g transform="translate(582 100)">
 <text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">JavaScript</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">44.0%</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">47.7%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.00s" y="8" width="52.8" height="5" rx="1.5" fill="#4ECCA3"/>
+<rect class="bar" style="animation-delay:0.00s" y="8" width="57.2" height="5" rx="1.5" fill="#4ECCA3"/>
 </g><g transform="translate(582 132)">
 <text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">HTML</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">30.0%</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">32.6%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.06s" y="8" width="36.0" height="5" rx="1.5" fill="#38E54D"/>
+<rect class="bar" style="animation-delay:0.06s" y="8" width="39.2" height="5" rx="1.5" fill="#38E54D"/>
 </g><g transform="translate(582 164)">
-<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Python</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">10.0%</text>
-<rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.12s" y="8" width="12.0" height="5" rx="1.5" fill="#38A3A5"/>
-</g><g transform="translate(582 196)">
 <text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">CSS</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">8.5%</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">8.8%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.18s" y="8" width="10.2" height="5" rx="1.5" fill="#C5A059"/>
-</g><g transform="translate(582 228)">
+<rect class="bar" style="animation-delay:0.12s" y="8" width="10.6" height="5" rx="1.5" fill="#38A3A5"/>
+</g><g transform="translate(582 196)">
 <text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">TypeScript</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">5.4%</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">5.9%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.24s" y="8" width="6.5" height="5" rx="1.5" fill="#B2C2A5"/>
+<rect class="bar" style="animation-delay:0.18s" y="8" width="7.1" height="5" rx="1.5" fill="#C5A059"/>
+</g><g transform="translate(582 228)">
+<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Python</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">2.9%</text>
+<rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
+<rect class="bar" style="animation-delay:0.24s" y="8" width="3.5" height="5" rx="1.5" fill="#B2C2A5"/>
 </g><g transform="translate(582 260)">
 <text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">R</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">1.6%</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">1.7%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
 <rect class="bar" style="animation-delay:0.30s" y="8" width="3.0" height="5" rx="1.5" fill="#4ECCA3"/>
 </g><g transform="translate(722 100)">
-<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Batchfile</text>
+<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">PLpgSQL</text>
 <text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.2%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
 <rect class="bar" style="animation-delay:0.36s" y="8" width="3.0" height="5" rx="1.5" fill="#38E54D"/>
 </g><g transform="translate(722 132)">
-<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">PLpgSQL</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.2%</text>
+<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Batchfile</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.09%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
 <rect class="bar" style="animation-delay:0.42s" y="8" width="3.0" height="5" rx="1.5" fill="#38A3A5"/>
 </g><g transform="translate(722 164)">
-<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">C#</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.09%</text>
+<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Java</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.05%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
 <rect class="bar" style="animation-delay:0.48s" y="8" width="3.0" height="5" rx="1.5" fill="#C5A059"/>
 </g><g transform="translate(722 196)">
-<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Java</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.04%</text>
+<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Dockerfile</text>
+<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.02%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
 <rect class="bar" style="animation-delay:0.54s" y="8" width="3.0" height="5" rx="1.5" fill="#B2C2A5"/>
 </g><g transform="translate(722 228)">
-<text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">Dockerfile</text>
-<text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.01%</text>
-<rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.60s" y="8" width="3.0" height="5" rx="1.5" fill="#4ECCA3"/>
-</g><g transform="translate(722 260)">
 <text font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#B2C2A5">VBScript</text>
 <text x="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#6E846A">0.01%</text>
 <rect y="8" width="120" height="5" rx="1.5" fill="#132D1B"/>
-<rect class="bar" style="animation-delay:0.66s" y="8" width="3.0" height="5" rx="1.5" fill="#38E54D"/>
+<rect class="bar" style="animation-delay:0.60s" y="8" width="3.0" height="5" rx="1.5" fill="#4ECCA3"/>
 </g>
 </svg>
