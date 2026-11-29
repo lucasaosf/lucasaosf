@@ -20,13 +20,42 @@ req = urllib.request.Request(f"https://api.github.com/users/{login}", headers=ge
 with urllib.request.urlopen(req) as resp:
     user_info = json.loads(resp.read().decode())
 
-req_repos = urllib.request.Request(f"https://api.github.com/users/{login}/repos?per_page=100", headers=get_headers())
-with urllib.request.urlopen(req_repos) as resp:
-    repos = json.loads(resp.read().decode())
+# Fetch all repositories owned by user (supporting pagination and private repos if authenticated)
+repos = []
+try:
+    if token:
+        page = 1
+        while True:
+            url = f"https://api.github.com/user/repos?per_page=100&affiliation=owner&page={page}"
+            req_repos = urllib.request.Request(url, headers=get_headers())
+            with urllib.request.urlopen(req_repos) as resp:
+                batch = json.loads(resp.read().decode())
+                if not batch:
+                    break
+                repos.extend(batch)
+                if len(batch) < 100:
+                    break
+                page += 1
+except Exception:
+    repos = []
 
-stars = sum(r['stargazers_count'] for r in repos)
-public_repos = user_info['public_repos']
-followers = user_info['followers']
+if not repos:
+    page = 1
+    while True:
+        url = f"https://api.github.com/users/{login}/repos?per_page=100&page={page}"
+        req_repos = urllib.request.Request(url, headers=get_headers())
+        with urllib.request.urlopen(req_repos) as resp:
+            batch = json.loads(resp.read().decode())
+            if not batch:
+                break
+            repos.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
+
+stars = sum(r.get('stargazers_count', 0) for r in repos)
+public_repos = user_info.get('public_repos', len([r for r in repos if not r.get('private', False)]))
+followers = user_info.get('followers', 0)
 
 # 2. Languages
 langs = defaultdict(int)

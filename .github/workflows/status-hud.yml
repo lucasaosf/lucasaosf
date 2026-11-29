@@ -2,8 +2,12 @@ name: Update GitHub Status HUD
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    # Run every 30 minutes for near real-time automatic language updates
+    - cron: "*/30 * * * *"
   workflow_dispatch:
+  # Allows instant real-time dispatch trigger whenever any repository is pushed/created
+  repository_dispatch:
+    types: [update-hud, repo-updated, push-event]
   push:
     branches:
       - main
@@ -25,11 +29,11 @@ jobs:
       - name: Generate HUD
         run: python .github/scripts/hud.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Commit and push changes
         run: |
           git config --local user.email "lucasaosf@gmail.com"
           git config --local user.name "Lucas Aøsf"
           git add assets/hud.svg
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(status): update GitHub status HUD" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(status): update GitHub status HUD [skip ci]" && git push)
