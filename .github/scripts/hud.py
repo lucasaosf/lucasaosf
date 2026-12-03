@@ -3,7 +3,7 @@ import math
 import urllib.request
 import json
 from collections import defaultdict
-from datetime import date
+from datetime import datetime, timedelta, timezone
 
 login = os.environ.get("GH_LOGIN", "lucasaosf")
 token = os.environ.get("GITHUB_TOKEN")
@@ -69,34 +69,92 @@ for r in repos:
     except Exception:
         pass
 
-# 3. Contributions & Streaks
-url_contrib = f"https://github-contributions-api.jogruber.de/v4/{login}"
-req_c = urllib.request.Request(url_contrib, headers=get_headers())
-with urllib.request.urlopen(req_c) as resp:
-    c_data = json.loads(resp.read().decode())
+# 3. Contributions & Streaks (aligned to America/Sao_Paulo UTC-3)
+brt_tz = timezone(timedelta(hours=-3))
+today_brt = datetime.now(brt_tz).date()
+today_str = today_brt.isoformat()
+cutoff_12m = (today_brt - timedelta(days=365)).isoformat()
 
-days = c_data.get('contributions', [])
-days.sort(key=lambda d: d['date'])
+days = []
+# Try GitHub GraphQL first (live, zero-cache delay) when an authorized token is present
+if token:
+    try:
+        gql_query = {
+            "query": """
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks {
+                      contributionDays {
+                        date
+                        contributionCount
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            """,
+            "variables": {"login": login}
+        }
+        req_gql = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps(gql_query).encode("utf-8"),
+            headers={**get_headers(), "Content-Type": "application/json"},
+            method="POST"
+        )
+        with urllib.request.urlopen(req_gql, timeout=15) as resp:
+            gql_data = json.loads(resp.read().decode())
+            weeks = (
+                gql_data.get("data", {})
+                .get("user", {})
+                .get("contributionsCollection", {})
+                .get("contributionCalendar", {})
+                .get("weeks", [])
+            )
+            for w in weeks:
+                for d in w.get("contributionDays", []):
+                    days.append({"date": d["date"], "count": d["contributionCount"]})
+    except Exception:
+        days = []
 
-today_str = date.today().isoformat()
+# Fetch full multi-year history from public contributions API and merge/fallback
+try:
+    url_contrib = f"https://github-contributions-api.jogruber.de/v4/{login}"
+    req_c = urllib.request.Request(url_contrib, headers=get_headers())
+    with urllib.request.urlopen(req_c, timeout=20) as resp:
+        c_data = json.loads(resp.read().decode())
+    api_days = {d["date"]: d["count"] for d in c_data.get("contributions", [])}
+    # Prefer live GraphQL count when available (max ensures today's fresh commits count immediately)
+    for d in days:
+        dt = d["date"]
+        api_days[dt] = max(api_days.get(dt, 0), d["count"])
+    days = [{"date": dt, "count": cnt} for dt, cnt in api_days.items()]
+except Exception:
+    pass
+
+days.sort(key=lambda d: d["date"])
+
 total_contribs = 0
+commits_last_12m = 0
 longest_streak = 0
 current_streak = 0
 
 for d in days:
-    dt = d['date']
+    dt = d["date"]
     if dt > today_str:
         break
-    c = d['count']
+    c = d["count"]
     total_contribs += c
+    if dt >= cutoff_12m:
+        commits_last_12m += c
     if c > 0:
         current_streak += 1
         if current_streak > longest_streak:
             longest_streak = current_streak
     elif dt != today_str:
         current_streak = 0
-
-commits_last_12m = c_data.get('total', {}).get('2026', 0)
 
 # Level calculations
 level = math.floor(math.sqrt(total_contribs))

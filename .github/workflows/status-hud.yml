@@ -2,8 +2,11 @@ name: Update GitHub Status HUD
 
 on:
   schedule:
-    # Run every 30 minutes for near real-time automatic language updates
-    - cron: "*/30 * * * *"
+    # Offset minutes avoid :00/:30 GitHub Actions queue throttling.
+    # 12:17 UTC = 09:17 BRT (same calendar date in UTC and BRT -> guarantees daily streak commit)
+    # 15:17, 19:17, 23:17 UTC = 12:17, 16:17, 20:17 BRT (same-day HUD SVG refreshes)
+    # 03:17 UTC = 00:17 BRT (early-morning sync)
+    - cron: "17 3,12,15,19,23 * * *"
   workflow_dispatch:
   # Allows instant real-time dispatch trigger whenever any repository is pushed/created
   repository_dispatch:
@@ -26,6 +29,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Ensure Daily Streak Heartbeat
+        run: |
+          TODAY_UTC=$(date -u +%Y-%m-%d)
+          TODAY_BRT=$(TZ='America/Sao_Paulo' date +%Y-%m-%d)
+          LAST_SYNC=$(cat .github/streak-heartbeat.txt 2>/dev/null || echo "")
+          # Commit once per day when UTC and BRT share the exact same calendar date (03:00-23:59 UTC / 00:00-20:59 BRT)
+          if [ "$TODAY_UTC" = "$TODAY_BRT" ] && [ "$LAST_SYNC" != "$TODAY_BRT" ]; then
+            echo "$TODAY_BRT" > .github/streak-heartbeat.txt
+            echo "Daily streak heartbeat updated to $TODAY_BRT"
+          else
+            echo "Heartbeat already recorded or awaiting BRT/UTC date alignment (UTC=$TODAY_UTC, BRT=$TODAY_BRT, LAST=$LAST_SYNC)"
+          fi
+
       - name: Generate HUD
         run: python .github/scripts/hud.py
         env:
@@ -35,5 +51,5 @@ jobs:
         run: |
           git config --local user.email "lucasaosf@gmail.com"
           git config --local user.name "Lucas Aøsf"
-          git add assets/hud.svg
+          git add assets/hud.svg .github/streak-heartbeat.txt
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore(status): update GitHub status HUD [skip ci]" && git push)
