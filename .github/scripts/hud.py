@@ -55,6 +55,7 @@ if not repos:
 
 stars = sum(r.get('stargazers_count', 0) for r in repos)
 public_repos = user_info.get('public_repos', len([r for r in repos if not r.get('private', False)]))
+private_repos = len([r for r in repos if r.get('private', False)])
 followers = user_info.get('followers', 0)
 
 # 2. Languages
@@ -209,10 +210,10 @@ big_svg_str = "".join(big_svg)
 
 rows = [
     ("COMMITS (12 MOS)", commits_last_12m),
-    ("PULL REQUESTS", 0),
-    ("ISSUES", 0),
-    ("STARS", stars),
     ("PUBLIC REPOS", public_repos),
+    ("PRIVATE REPOS", private_repos),
+    ("STARS", stars),
+    ("PULL REQUESTS", 0),
     ("FOLLOWERS", followers)
 ]
 
